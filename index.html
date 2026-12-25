@@ -6,92 +6,26 @@
 <meta name="theme-color" content="#09080e">
 <title>VIBE • Obsidian — konsola do gier imprezowych</title>
 <meta name="description" content="Wspólny ekran, do ośmiu graczy i telefon zamiast pada. Poznaj gry i prototyp miniaturowej konsoli HDMI VIBE Obsidian.">
-<style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:24px;color-scheme:dark}
-body{margin:0;color:#fbf9ff;background:#09080e;font:16px/1.55 Arial,Helvetica,sans-serif}
-header,footer,.row,nav,.actions,.brand{display:flex;align-items:center;justify-content:space-between;gap:24px}
-header,footer,main{width:min(1180px,88%);margin:auto}
-header,footer{padding:27px 0}
-header,section{border-bottom:1px solid #ffffff20}
-a{color:inherit;text-decoration:none}
-a:hover,summary:hover{color:#c9aeff}
-.brand{font-size:23px;font-weight:1000;letter-spacing:-1.3px;gap:9px}
-.brand small,.label,figcaption,.num{font:600 11px/1.5 'Courier New',monospace;text-transform:uppercase;letter-spacing:1.9px;color:#c6a9ff}
-.brand small{color:#e4dff2;font-size:12px}
-.brand i,.label i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ae7aff;box-shadow:0 0 15px #8f4aff}
-nav,footer{font-size:14px;color:#c6c1d3}
-nav{gap:34px}
-section{padding:85px 0}
-#start{display:grid;grid-template-columns:47% 53%;align-items:center;padding:clamp(54px,7vw,100px) 0}
-.label i{margin-right:10px}
-h1,h2,h3,p,figure{margin:0}
-h1,h2,h3{line-height:1.03;letter-spacing:-.06em}
-h1{font-size:clamp(48px,6.45vw,88px);margin:24px 0}
-h1 span{background:linear-gradient(115deg,#dbbaff,#a270ff);background-clip:text;color:transparent}
-p{color:#bdb8cb;max-width:45ch;text-wrap:pretty}
-#start p{font-size:clamp(16px,1.4vw,20px);max-width:39ch}
-.actions{justify-content:start;flex-wrap:wrap;margin-top:34px;gap:28px;font-size:15px;font-weight:bold}
-.cta{display:inline-flex;align-items:center;gap:22px;border-radius:50px;background:#c4a2ff;padding:14px 23px;color:#150628;transition:background .2s}
-.cta:hover{background:#e2caff;color:#100820}
-.actions b{font-size:20px;line-height:1}
-figure{position:relative;text-align:center}
-figure:before{content:"";position:absolute;inset:-12% -8% -10%;background:radial-gradient(ellipse,#7431e363,transparent 68%);z-index:-1}
-figure svg{width:100%;display:block}
-figcaption{font-size:10px;color:#b6a8cc;letter-spacing:1.5px}
-h2{font-size:clamp(34px,4vw,55px);margin:16px 0 40px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:5%}
-.steps svg{color:#c49aff;width:37px;height:37px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
-h3{margin:20px 0 12px;font-size:24px;letter-spacing:-.04em}
-details{border-top:1px solid #ffffff24}
-summary{display:flex;align-items:center;gap:30px;font-weight:bold;font-size:clamp(24px,3vw,40px);letter-spacing:-.045em;list-style:none;padding:22px 0;cursor:pointer}
-summary::-webkit-details-marker{display:none}
-summary:after{content:'+';font-weight:normal;margin-left:auto;color:#c39bff}
-details[open] summary:after{content:'−'}
-details p{margin:0 0 26px 48px;max-width:65ch;font-size:18px}
-details:last-child{border-bottom:1px solid #ffffff24}
-#projekt{background:radial-gradient(ellipse at 76% 100%,#44107748,transparent 65%)}
-#projekt h2{margin-bottom:0}
-#projekt p{max-width:50ch}
-@media(max-width:850px){
-#start{grid-template-columns:1fr;padding-bottom:50px}
-figure{width:min(100%,520px);margin:15px auto 0}
-h1{font-size:clamp(42px,10.6vw,78px)}
-#start p{max-width:50ch}
-section{padding:55px 0}
-.steps{gap:32px;grid-template-columns:1fr}
-.steps p{max-width:55ch}
-h3{margin-top:8px}
-.row{align-items:flex-start;flex-direction:column}
-nav{gap:18px}
-}
-@media(max-width:570px){
-header,footer{padding:19px 0;gap:10px}
-nav a:last-child{display:none}
-nav{font-size:13px;gap:14px}
-.brand{font-size:19px;gap:6px}
-.brand small{font-size:10px;letter-spacing:1px}
-.actions{font-size:14px;gap:20px}
-.cta{padding:13px 18px;gap:13px}
-details p{margin-left:0;font-size:16px}
-summary{gap:15px}
-figcaption{font-size:9px}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body id="gora">
 <header>
-<a class="brand" href="#gora">VIBE <i></i> <small>Obsidian</small></a>
-<nav aria-label="Menu"><a href="#gry">Gry</a><a href="#jak">Jak to działa?</a><a href="#projekt">O projekcie</a></nav>
+<div class="bar">
+<a class="brand" href="#gora"><svg aria-hidden="true" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M3 13v4M9 7v16M15 3v24M21 9v12M27 13v4"/></svg>VIBE <i></i> <small>Obsidian</small></a>
+<button hidden class="toggle" type="button" aria-controls="menu">Menu <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button>
+<nav id="menu" aria-label="Menu"><a href="#gry">Gry</a><a href="#jak">Jak to działa?</a><a href="#projekt">O projekcie</a></nav>
+</div>
 </header>
 <main>
 <section id="start">
 <div>
-<div class="label"><i></i>Mini konsola HDMI · Prototyp</div>
+<div class="label"><i></i>Gry imprezowe · Prototyp na Windows</div>
 <h1>Jeden ekran.<br><span>Cała ekipa.</span></h1>
-<p>VIBE Obsidian zamienia salon w miejsce do gry dla nawet 8 osób. Rysuj, głosuj i odpowiadaj na pytania prosto z telefonu.</p>
-<div class="actions"><a class="cta" href="#gry">Poznaj gry <b aria-hidden="true">↓</b></a><a href="#jak">Jak to działa? &nbsp;↘</a></div>
+<p>Do 8 osób przy jednym telewizorze. W VIBE Obsidian każdy gra na swoim telefonie. Rysujcie, głosujcie i zgadujcie razem.</p>
+<div class="actions">
+  <a class="cta" href="#gry">Poznaj gry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+  <a href="#jak">Jak to działa? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div>
 </div>
 <figure>
 <svg viewBox="0 0 640 490" role="img" aria-label="Koncepcja grafitowej konsoli VIBE ze złączem HDMI i fioletowym podświetleniem">
@@ -110,6 +44,7 @@ figcaption{font-size:9px}
 <ellipse cx="320" cy="245" rx="326" ry="138"/><ellipse cx="320" cy="245" rx="300" ry="185" stroke-dasharray="2 7"/>
 <circle cx="320" cy="107" r="4" fill="white"/><circle cx="320" cy="383" r="4" fill="white"/>
 </g>
+<g class="device">
 <g transform="translate(322 237) rotate(-30)">
 <ellipse cy="97" rx="192" ry="21" fill="#793aff" filter="url(#blur)" opacity=".6"/>
 <g transform="skewX(16)">
@@ -132,10 +67,17 @@ figcaption{font-size:9px}
 </g>
 </g>
 </g>
+</g>
 </svg>
-<figcaption>VIBE Obsidian &nbsp; / &nbsp; Wizualizacja koncepcyjna</figcaption>
+<figcaption>Konsola HDMI · Wizualizacja koncepcyjna</figcaption>
 </figure>
 </section>
+<ul class="features" aria-label="Możliwości VIBE">
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20v-1a6 6 0 0 1 12 0v1M9 10a3.5 3.5 0 1 1 0-7 3.5 3.5 0 1 1 0 7M16 4a3 3 0 0 1 0 6m1 4q4 1 4 6"/></svg>Do 8 graczy</li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8q2 0 2 2v16q0 2-2 2H8q-2 0-2-2V4q0-2 2-2M11 18h2"/></svg>Telefon jako pad</li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h8q4 0 5 5l1 6q0 4-4 2l-3-3H9l-3 3q-4 2-4-2l1-6q1-5 5-5M6 11h4m-2-2v4m7-1h.1M18 10h.1"/></svg>4 gry imprezowe</li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V6q0-2 2-2M12 17v3m-5 0h10"/></svg>Wspólny ekran</li>
+</ul>
 <section id="jak">
 <div class="label">Jak to działa?</div>
 <h2>Od kanapy do pierwszej rundy</h2>
@@ -158,8 +100,30 @@ figcaption{font-size:9px}
 </section>
 <section id="projekt" class="row"><div><div class="label">Prototyp · 0.5.3</div><h2>W drodze do HDMI</h2></div><p>Gry i sterowanie telefonami testujemy na komputerze z Windows. Projektujemy małą konsolę, która po podłączeniu do telewizora pozwoli grać bez laptopa. Sprzęt jest jeszcze na etapie koncepcji.</p></section>
 </main>
-<footer><span class="brand">VIBE <i></i> <small>Obsidian</small></span><a href="#gora">Wróć na górę ↑</a></footer>
+<footer><span class="brand"><svg aria-hidden="true" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M3 13v4M9 7v16M15 3v24M21 9v12M27 13v4"/></svg>VIBE <i></i> <small>Obsidian</small></span><a href="#gora">Wróć na górę ↑</a></footer>
 <script>
+const toggle = document.querySelector('.toggle');
+const header = document.querySelector('header');
+function setMenu(open) {
+  toggle.setAttribute('aria-expanded', String(open));
+}
+setMenu(false);
+toggle.hidden = false;
+toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+document.addEventListener('click', event => {
+  if (!header.contains(event.target) || event.target.closest('a')) setMenu(false);
+});
+header.addEventListener('focusout', event => {
+  if (!header.contains(event.relatedTarget)) setMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+    toggle.focus();
+    setMenu(false);
+  }
+});
+matchMedia('(max-width:680px)').addEventListener('change', () => setMenu(false));
+
 const games = document.querySelectorAll('details');
 games.forEach(game => game.addEventListener('toggle', () => {
   if (game.open) games.forEach(other => { if (other !== game) other.open = false; });
