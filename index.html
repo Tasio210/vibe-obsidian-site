@@ -7,6 +7,7 @@
 <title>VIBE • Obsidian — konsola do gier imprezowych</title>
 <meta name="description" content="Wspólny ekran, do ośmiu graczy i telefon zamiast pada. Poznaj gry i prototyp miniaturowej konsoli HDMI VIBE Obsidian.">
 <link rel="stylesheet" href="style.css">
+<script defer src="model.js"></script>
 </head>
 <body id="gora">
 <header>
@@ -27,7 +28,33 @@
   <a href="#jak">Jak to działa? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
 </div>
 </div>
-<figure>
+<figure class="stage">
+<div class="scene">
+  <svg class="orbit" viewBox="0 0 640 480" fill="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="arc" x1="0" x2="1" y1="0" y2=".6">
+        <stop stop-color="currentColor" stop-opacity=".04"/>
+        <stop offset=".38" stop-color="currentColor" stop-opacity=".7"/>
+        <stop offset=".56" stop-color="white"/>
+        <stop offset=".82" stop-color="currentColor" stop-opacity=".45"/>
+        <stop offset="1" stop-color="currentColor" stop-opacity=".05"/>
+      </linearGradient>
+      <path id="spark" d="M0 -13 Q1 -1 10 0 Q1 1 0 13 Q-1 1 -10 0 Q-1 -1 0 -13Z" fill="#fff"/>
+    </defs>
+    <g transform="translate(320 240) rotate(-27)">
+      <ellipse rx="330" ry="157" stroke="url(#arc)" opacity=".7"/>
+      <ellipse rx="338" ry="166" stroke="url(#arc)" opacity=".38"/>
+      <ellipse rx="350" ry="183" stroke="currentColor" stroke-width="2" stroke-dasharray="1 9" opacity=".53"/>
+      <ellipse rx="309" ry="141" stroke="url(#arc)" opacity=".34"/>
+    </g>
+    <use href="#spark" transform="translate(145 120) scale(.71)"/>
+    <use href="#spark" transform="translate(528 330) scale(.95)"/>
+    <use href="#spark" transform="translate(382 432) scale(.45)"/>
+    <use href="#spark" transform="translate(576 84) scale(.4)"/>
+  </svg>
+  <canvas width="640" height="480" tabindex="0" role="slider" aria-label="Obrót modelu konsoli VIBE" aria-valuemin="0" aria-valuemax="359" aria-valuenow="325" aria-describedby="hint"></canvas>
+</div>
+<div class="poster">
 <svg viewBox="0 0 640 490" role="img" aria-label="Koncepcja grafitowej konsoli VIBE ze złączem HDMI i fioletowym podświetleniem">
 <defs>
 <linearGradient id="top" x1="0" y1="0" x2=".95" y2=".88">
@@ -69,6 +96,18 @@
 </g>
 </g>
 </svg>
+</div>
+<div class="controls">
+  <button type="button" class="play" aria-label="Zatrzymaj obrót">
+    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="stop" d="M5 4h3.5v12H5zm6.5 0H15v12h-3.5z"/><path class="go" d="M5 3l12 7-12 7Z"/></svg>
+  </button>
+  <span id="hint">Przeciągnij, by obrócić</span>
+  <div class="swatches" role="group" aria-label="Podświetlenie konsoli">
+    <button type="button" aria-label="Fioletowe" data-rgb="143 59 255" aria-pressed="true" style="--bulb:#ae79ff"></button>
+    <button type="button" aria-label="Turkusowe" data-rgb="17 206 255" aria-pressed="false" style="--bulb:#49e4ff"></button>
+    <button type="button" aria-label="Koralowe" data-rgb="255 58 99" aria-pressed="false" style="--bulb:#ff708a"></button>
+  </div>
+</div>
 <figcaption>Konsola HDMI · Wizualizacja koncepcyjna</figcaption>
 </figure>
 </section>
@@ -93,10 +132,103 @@
 <section id="gry">
 <div class="label">Gry imprezowe</div>
 <h2>W co dziś gramy?</h2>
-<details open><summary><span class="num">01</span>Quiz Battle</summary><p>Pytanie pojawia się na dużym ekranie. Wybierz odpowiedź na telefonie, utrzymaj serię trafień i sprawdź, kto prowadzi w rankingu.</p></details>
-<details><summary><span class="num">02</span>Impostor</summary><p>Jedna osoba dostaje tylko wskazówkę. Reszta zna hasło. Posłuchaj skojarzeń przy stole i zagłosuj, kto blefuje.</p></details>
-<details><summary><span class="num">03</span>Kalambury</summary><p>Jak narysować łódkę jednym palcem? Szkicuj na telefonie, a reszta niech patrzy na telewizor i zgaduje hasło.</p></details>
-<details><summary><span class="num">04</span>Na Skali</summary><p>Gdzie na skali od „idealny prezent” do „kompletna wpadka” leżą skarpety? Wspólnie oceńcie wskazówkę i zatwierdźcie pozycję na skali.</p></details>
+<div class="library">
+  <article class="game quiz">
+    <svg viewBox="0 0 240 240" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="quizFace" x2=".8" y2="1">
+          <stop stop-color="#eadcff"/><stop offset=".24" stop-color="#b587ff"/><stop offset=".74" stop-color="#7226fe"/><stop offset="1" stop-color="#35057a"/>
+        </linearGradient>
+        <linearGradient id="quizEdge"><stop stop-color="#3c0689"/><stop offset=".2" stop-color="#b08aff"/><stop offset=".33" stop-color="#6511c7"/><stop offset=".81" stop-color="#340881"/><stop offset="1" stop-color="#bd85ff"/></linearGradient>
+        <path id="tile" d="M75 41h93q32 0 32 32v83q0 32-32 32h-10l-39 28q-8 5-8-4v-24H75q-32 0-32-32V73q0-32 32-32Z"/>
+        <path id="mark" d="M100 93c0-31 50-31 50-1 0 18-25 16-25 34m0 25v1"/>
+      </defs>
+      <g transform="rotate(13 120 120)">
+        <use href="#tile" x="-7" y="12" fill="url(#quizEdge)" stroke="#ba8bff"/>
+        <use href="#tile" fill="url(#quizFace)" stroke="#dec4ff" stroke-width="2"/>
+        <use href="#mark" y="6" stroke="#5722ac" stroke-width="20" stroke-linecap="round"/>
+        <use href="#mark" stroke="white" stroke-width="20" stroke-linecap="round"/>
+        <path d="M52 96V77Q52 50 79 50h37" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+      </g>
+    </svg>
+    <div><span class="num">01 / Wiedza</span>
+      <h3>Quiz Battle</h3>
+      <p>Pytanie na ekranie, odpowiedź na telefonie. Utrzymaj serię trafień i wskocz na szczyt rankingu.</p>
+    </div>
+  </article>
+  <article class="game impostor">
+    <svg viewBox="0 0 240 240" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="cloak" x2=".9" y2=".9">
+          <stop stop-color="#ffbfda"/><stop offset=".25" stop-color="#ff476c"/><stop offset=".54" stop-color="#d10b4a"/><stop offset=".88" stop-color="#3f041c"/><stop offset="1" stop-color="#fd518c"/>
+        </linearGradient>
+        <linearGradient id="hood" x2="0" y2="1"><stop stop-color="#100713"/><stop offset=".75" stop-color="#310a29"/><stop offset="1" stop-color="#b80444"/></linearGradient>
+        <linearGradient id="visor" x2=".5" y2="1"><stop stop-color="#fc6c9a"/><stop offset=".28" stop-color="#7b1231"/><stop offset=".5" stop-color="#320625"/><stop offset="1" stop-color="#f42461"/></linearGradient>
+      </defs>
+      <g transform="rotate(-12 120 120)">
+        <path d="M25 154C37 56 91 23 125 23c43 0 78 57 89 128l-39 51-51 16-59-22Z" fill="url(#cloak)" stroke="#ff849c" stroke-width="2"/>
+        <path d="M45 154Q80 49 121 58q48 10 76 100l-67 54Z" fill="url(#hood)"/>
+        <path d="M49 159Q87 44 131 59Q94 30 55 93Z" fill="#ffb5c8" opacity=".58"/>
+        <path d="M29 135L45 198L125 221L190 207L212 155L124 185Z" fill="url(#cloak)" stroke="#ff4576" stroke-width="2"/>
+        <path d="M41 109L115 130L190 106L169 162L116 177L60 156Z" fill="url(#visor)" stroke="#ff526d" stroke-width="2"/>
+        <path d="M58 127L99 141Q90 165 58 127M171 126L131 141Q140 164 171 126" fill="white"/>
+        <path d="M43 110L115 130L188 107M100 182l28 6 53-19" stroke="#ffd4d8" stroke-linecap="round" stroke-width="2"/>
+      </g>
+    </svg>
+    <div><span class="num">02 / Blef</span>
+      <h3>Impostor</h3>
+      <p>Wszyscy znają hasło poza jedną osobą. Słuchaj skojarzeń przy stole i zagłosuj, kto blefuje.</p>
+    </div>
+  </article>
+  <article class="game sketch">
+    <svg viewBox="0 0 240 240" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="barrel">
+          <stop stop-color="#b85b00"/><stop offset=".17" stop-color="#ffb10c"/><stop offset=".4" stop-color="#ffe581"/><stop offset=".68" stop-color="#ffb100"/><stop offset=".7" stop-color="#e87700"/><stop offset="1" stop-color="#a23300"/>
+        </linearGradient>
+        <linearGradient id="collar"><stop stop-color="#a195ae"/><stop offset=".33" stop-color="#fff"/><stop offset=".81" stop-color="#8f7990"/><stop offset="1" stop-color="#eee"/></linearGradient>
+      </defs>
+      <path d="M205 132c-67 37-77 78-36 56s-2-26-55-1-82 29-78 15q4-11 38-27" stroke="#ffcd5c" stroke-width="7" stroke-linecap="round"/>
+      <g transform="rotate(38 120 120)">
+        <path d="M87 61V29q0-12 12-12h42q12 0 12 12v32Z" fill="url(#cloak)" stroke="#ff96ad" stroke-width="2"/>
+        <path d="M87 165L117 216q3 5 6 0l30-51Z" fill="#ffe5aa"/>
+        <path d="M131 157l-11 61 33-53Z" fill="#f3a05b"/>
+        <path d="M107 199q13-8 26 0l-10 18q-3 5-6 0Z" fill="#28193b"/>
+        <path d="M87 60h66v106l-20 7-26-6-20 1Z" fill="url(#barrel)" stroke="#ffe282" stroke-width="1.5"/>
+        <rect x="85" y="45" width="70" height="27" rx="4" fill="url(#collar)" stroke="#ffece6"/>
+        <path d="M87 53h65m-65 11h65" stroke="#442036" opacity=".5"/>
+        <path d="M102 79v78" stroke="#fff6ae" stroke-width="4" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <div><span class="num">03 / Rysowanie</span>
+      <h3>Kalambury</h3>
+      <p>Jak narysować łódkę jednym palcem? Szkicuj na telefonie, a reszta ekipy niech zgaduje z telewizora.</p>
+    </div>
+  </article>
+  <article class="game scale">
+    <svg viewBox="0 0 240 240" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="meter" x2="1" y2=".7"><stop stop-color="#c5ffff"/><stop offset=".19" stop-color="#4fdefd"/><stop offset=".61" stop-color="#007cbb"/><stop offset=".92" stop-color="#012851"/><stop offset="1" stop-color="#35e5ff"/></linearGradient>
+        <linearGradient id="dial" x2=".2" y2=".95"><stop stop-color="#3672a0"/><stop offset=".44" stop-color="#08234e"/><stop offset="1" stop-color="#0d173a"/></linearGradient>
+        <linearGradient id="range"><stop stop-color="#6e52ff"/><stop offset=".45" stop-color="#47bfff"/><stop offset="1" stop-color="#63ffdf"/></linearGradient>
+      </defs>
+      <g transform="rotate(12 120 120)">
+        <circle cx="114" cy="128" r="95" fill="url(#meter)" stroke="#228cde"/>
+        <circle cx="121" cy="119" r="95" fill="url(#meter)" stroke="#a2fbff" stroke-width="2"/>
+        <circle cx="121" cy="119" r="83" fill="url(#dial)" stroke="#0e1e35" stroke-width="3"/>
+        <path d="M61 151a68 68 0 1 1 120 0" stroke="url(#range)" stroke-width="14" stroke-dasharray="14 5"/>
+        <path d="M108 112l64-32-44 51Z" fill="#fff"/>
+        <circle cx="121" cy="119" r="16" fill="url(#meter)" stroke="#c3ffff" stroke-width="2"/>
+        <path d="M90 164h62" stroke="#1b4162" stroke-width="10" stroke-linecap="round"/>
+        <path d="M90 164h40" stroke="#4feaff" stroke-width="10" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <div><span class="num">04 / Intuicja</span>
+      <h3>Na Skali</h3>
+      <p>Skarpety to idealny prezent czy kompletna wpadka? Oceńcie wskazówkę i razem ustawcie znacznik na skali.</p>
+    </div>
+  </article>
+</div>
 </section>
 <section id="projekt" class="row"><div><div class="label">Prototyp · 0.5.3</div><h2>W drodze do HDMI</h2></div><p>Gry i sterowanie telefonami testujemy na komputerze z Windows. Projektujemy małą konsolę, która po podłączeniu do telewizora pozwoli grać bez laptopa. Sprzęt jest jeszcze na etapie koncepcji.</p></section>
 </main>
@@ -124,10 +256,6 @@ document.addEventListener('keydown', event => {
 });
 matchMedia('(max-width:680px)').addEventListener('change', () => setMenu(false));
 
-const games = document.querySelectorAll('details');
-games.forEach(game => game.addEventListener('toggle', () => {
-  if (game.open) games.forEach(other => { if (other !== game) other.open = false; });
-}));
 </script>
 </body>
 </html>
